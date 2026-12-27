@@ -34,7 +34,8 @@
   --foreground: #f8fafc;
   --muted: rgba(248, 250, 252, 0.58);
   --soft: rgba(248, 250, 252, 0.72);
-  --subtle: rgba(248, 250, 252, 0.38);
+  /* 0.5, not lower: footer text must keep 4.5:1 contrast on the dark background. */
+  --subtle: rgba(248, 250, 252, 0.5);
   --surface: rgba(255, 255, 255, 0.04);
   --surface-hover: rgba(255, 255, 255, 0.07);
   --chip: rgba(255, 255, 255, 0.06);
@@ -131,6 +132,18 @@ body {
   animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Movement only, for the headline and intro: they are painted from the first
+   frame, so the browser counts them as the page's main content straight away. */
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes pulse-dot {
   0%,
   100% {
@@ -195,6 +208,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
+  .animate-rise,
   .animate-pulse-dot {
     animation: none;
     opacity: 1;
@@ -207,5 +221,322 @@ body {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+html[data-season="christmas"]:not(.dark) {
+  --background: #ebf2ee;
+  /* Pure white cards over frosted pine. */
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-hover: rgba(255, 255, 255, 0.96);
+  --panel: #ffffff;
+  --line: #cbd8d0;
+  --vignette: rgba(235, 242, 238, 0.7);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M21 34H39M25.5 26.2L34.5 41.8M34.5 26.2L25.5 41.8M94 80H106M97.0 74.8L103.0 85.2M103.0 74.8L97.0 85.2M49.5 112H58.5M51.8 108.1L56.2 115.9M56.2 108.1L51.8 115.9M114.5 18H121.5M116.2 15.0L119.8 21.0M119.8 15.0L116.2 21.0' stroke='%23a87b12' stroke-opacity='0.26' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}
+
+html.dark[data-season="christmas"] {
+  --background: #08100c;
+  --surface: #101b15;
+  --surface-hover: #17251e;
+  --panel: #0e1812;
+  --line: #23332b;
+  --line-strong: #30453b;
+  --vignette: rgba(8, 16, 12, 0.7);
+  --season-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M21 34H39M25.5 26.2L34.5 41.8M34.5 26.2L25.5 41.8M94 80H106M97.0 74.8L103.0 85.2M103.0 74.8L97.0 85.2M49.5 112H58.5M51.8 108.1L56.2 115.9M56.2 108.1L51.8 115.9M114.5 18H121.5M116.2 15.0L119.8 21.0M119.8 15.0L116.2 21.0' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}
+
+html[data-season="christmas"] body::after {
+  content: "";
+  position: fixed;
+  inset: -140px 0 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: var(--season-pattern);
+  opacity: 0.85;
+  animation: christmas-drift 24s linear infinite;
+}
+
+@keyframes christmas-drift {
+  to {
+    transform: translateY(140px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="christmas"] body::after {
+    animation: none;
+  }
+}
+
+@media print {
+  html[data-season="christmas"] body::after {
+    display: none;
+  }
+}
+
+/* Santa hat over the EVC 3D mark (ChristmasLogoHat). */
+.christmas-hat {
+  display: none;
+  position: absolute;
+  right: -2%;
+  top: -28%;
+  width: 28%;
+  aspect-ratio: 64 / 46;
+  pointer-events: none;
+}
+html[data-season="christmas"] .christmas-hat {
+  display: block;
+}
+
+.christmas-greeting-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: #b72732;
+  background: #b7273222;
+  flex: none;
+}
+.christmas-greeting {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid #cbd8d0;
+  border-radius: 999px;
+  background: #f2f8f5;
+  color: #162a1e;
+  box-shadow: 0 4px 18px #0002;
+  font-size: 0.875rem;
+  transform: translateX(-50%);
+}
+.dark .christmas-greeting {
+  background: #0e1812;
+  color: #f4f7f5;
+  border-color: #23332b;
+}
+.dark .christmas-greeting-icon {
+  color: #ffb9bd;
+}
+.christmas-greeting button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+}
+.christmas-greeting button:hover {
+  background: #80808022;
+}
+
+/* Tip pointing at the theme button after the greeting (christmas-theme-hint.tsx).
+   A tooltip, not a dialog: no backdrop, the page stays usable. */
+.christmas-hint {
+  position: fixed;
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid #cbd8d0;
+  border-radius: 0.75rem;
+  background: #f2f8f5;
+  color: #162a1e;
+  box-shadow: 0 6px 20px #0002;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.christmas-hint::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: calc(var(--hint-arrow) - 6px);
+  width: 12px;
+  height: 12px;
+  border-left: 1px solid #cbd8d0;
+  border-top: 1px solid #cbd8d0;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.dark .christmas-hint {
+  background: #0e1812;
+  color: #f4f7f5;
+  border-color: #23332b;
+}
+.dark .christmas-hint::before {
+  border-color: #23332b;
+}
+.christmas-hint button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+}
+.christmas-hint button:hover {
+  background: #80808022;
+}
+@keyframes christmas-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes christmas-hint-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-hint {
+    animation: christmas-hint-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .christmas-hint[data-leaving] {
+    animation: christmas-hint-out 0.5s ease forwards;
+  }
+}
+@media print {
+  .christmas-hint {
+    display: none;
+  }
+}
+
+/* Like a notification: drops in from above the top of the screen, and on
+   close or timeout slides back up and out (data-leaving, GREETING_EXIT_MS). */
+@keyframes christmas-greet-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 76px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes christmas-greet-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 76px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-greeting {
+    animation: christmas-greet-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .christmas-greeting[data-leaving] {
+    animation: christmas-greet-out 0.7s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+  }
+}
+
+html[data-christmas-snow="off"] body::after {
+  display: none;
+}
+html[data-christmas-snow="still"] body::after {
+  animation-play-state: paused;
+}
+
+html[data-season="christmas"] header[data-christmas-header]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  opacity: 0.55;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #c8161f 0 28px,
+    #d4a017 28px 36px,
+    #0f7a3a 36px 64px,
+    #d4a017 64px 72px
+  );
+}
+
+html[data-christmas-transition]::view-transition-old(root),
+html[data-christmas-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+html[data-christmas-transition="enter"]::view-transition-new(root) {
+  animation: christmas-reveal 4.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html[data-christmas-transition="exit"]::view-transition-old(root) {
+  z-index: 1;
+  animation: christmas-reveal 4.5s cubic-bezier(0.65, 0, 0.35, 1) reverse both;
+}
+@keyframes christmas-reveal {
+  from {
+    clip-path: circle(0 at var(--christmas-origin));
+  }
+  to {
+    clip-path: circle(150vmax at var(--christmas-origin));
+  }
+}
+
+/* The hat drops on during the reveal and lifts off before the reverse reveal. */
+html.christmas-arriving .christmas-hat {
+  transform-origin: 50% 80%;
+  animation: christmas-hat-drop 2s 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+html.christmas-departing .christmas-hat {
+  transform-origin: 50% 80%;
+  animation: christmas-hat-lift 1.3s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+/* Switching off: the header hat is its own transition layer (christmas-theme.tsx)
+   and stays on while the look shrinks back into the logo, lifting off near the end. */
+html[data-christmas-transition="exit"]::view-transition-group(christmas-hat) {
+  animation-duration: 4.5s;
+}
+html[data-christmas-transition="exit"]::view-transition-old(christmas-hat) {
+  transform-origin: 50% 80%;
+  animation: christmas-hat-lift 1.3s 2.7s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+@keyframes christmas-hat-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-55%) rotate(-14deg);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes christmas-hat-lift {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-55%) rotate(-14deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.christmas-arriving .christmas-hat,
+  html.christmas-departing .christmas-hat {
+    animation: none;
+  }
+}
+@media print {
+  .christmas-hat {
+    display: none !important;
   }
 }

@@ -187,13 +187,23 @@ export function NeonMesh({ className = "" }: NeonMeshProps) {
       dark: { bg: "#03090a", mesh: "242, 101, 34", lineAlpha: 0.11, accent: "rgba(255, 122, 51, 0.65)" },
       light: { bg: "#f8fafc", mesh: "216, 80, 20", lineAlpha: 0.14, accent: "rgba(234, 88, 12, 0.7)" },
     };
+    // Christmas (html[data-season="christmas"]): the frosted / deep pine grounds
+    // from globals.css, with pine lines in light and soft frost + gold in dark.
+    const christmasPalettes = {
+      dark: { bg: "#08100c", mesh: "196, 222, 205", lineAlpha: 0.08, accent: "rgba(212, 160, 23, 0.6)" },
+      light: { bg: "#ebf2ee", mesh: "21, 128, 61", lineAlpha: 0.13, accent: "rgba(15, 122, 58, 0.6)" },
+    };
 
     const root = document.documentElement;
-    let palette = root.classList.contains("dark") ? palettes.dark : palettes.light;
+    const pickPalette = () => {
+      const set = root.dataset.season === "christmas" ? christmasPalettes : palettes;
+      return root.classList.contains("dark") ? set.dark : set.light;
+    };
+    let palette = pickPalette();
     const themeObserver = new MutationObserver(() => {
-      palette = root.classList.contains("dark") ? palettes.dark : palettes.light;
+      palette = pickPalette();
     });
-    themeObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
+    themeObserver.observe(root, { attributes: true, attributeFilter: ["class", "data-season"] });
 
     const render = () => {
       if (!reduceMotion) time += 0.022;

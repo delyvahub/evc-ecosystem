@@ -8,6 +8,7 @@ import PlatformCard, { type Platform } from "@/components/platform-card";
 import LaunchOverlay, { type LaunchState } from "@/components/launch-overlay";
 import ThemeToggle from "@/components/theme-toggle";
 import SocialDock from "@/components/social-dock";
+import { ChristmasLogoHat } from "@/components/christmas-theme";
 
 const platforms: Platform[] = [
   {
@@ -87,15 +88,15 @@ export default function Home() {
         <NeonMesh className="absolute inset-0" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--vignette)_100%)]"
+          className="page-vignette pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--vignette)_100%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent"
+          className="edge-fade-top pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent"
+          className="edge-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent"
         />
       </div>
 
@@ -104,27 +105,33 @@ export default function Home() {
       <div className="page-content pointer-events-none relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col px-6 py-7 sm:px-8 lg:h-screen lg:px-10">
         {/* -my-2 absorbs the taller logo so it scales up without pushing the
             hero and cards further down the page. */}
-        <header className="animate-fade-up -my-2 flex shrink-0 items-center justify-between gap-4">
-          {/* Both variants are rendered and swapped by the `dark` class, so the
-              right logo shows on first paint without waiting for hydration. */}
-          <Image
-            src="/images/evc-logo-light.png"
-            alt="EVC Nigeria"
-            width={568}
-            height={230}
-            priority
-            sizes="(max-width: 640px) 100px, 140px"
-            className="h-10 w-auto sm:h-12 dark:hidden"
-          />
-          <Image
-            src="/images/evc-logo-dark.png"
-            alt="EVC Nigeria"
-            width={568}
-            height={230}
-            priority
-            sizes="(max-width: 640px) 100px, 140px"
-            className="hidden h-10 w-auto sm:h-12 dark:block"
-          />
+        <header
+          data-christmas-header
+          className="relative z-20 animate-fade-up -my-2 flex shrink-0 items-center justify-between gap-4"
+        >
+          {/* Plain logo; at Christmas the hat is its own layer (ChristmasLogoHat)
+              so it can drop on and lift off with the reveal. */}
+          <span className="relative flex shrink-0">
+            <Image
+              src="/images/evc-logo-light.png"
+              alt="EVC Nigeria"
+              width={568}
+              height={230}
+              priority
+              sizes="(max-width: 640px) 100px, 140px"
+              className="h-10 w-auto sm:h-12 dark:hidden"
+            />
+            <Image
+              src="/images/evc-logo-dark.png"
+              alt="EVC Nigeria"
+              width={568}
+              height={230}
+              priority
+              sizes="(max-width: 640px) 100px, 140px"
+              className="hidden h-10 w-auto sm:h-12 dark:block"
+            />
+            <ChristmasLogoHat />
+          </span>
           <div className="flex items-center gap-3">
             <span className="pointer-events-auto hidden items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-soft backdrop-blur-xl sm:inline-flex">
               <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-gold" />
@@ -137,7 +144,7 @@ export default function Home() {
         {/* Hero + cards */}
         <section className="flex flex-1 flex-col justify-center py-10 lg:py-0">
           <h1
-            className="animate-fade-up max-w-3xl text-[2.15rem] leading-[1.06] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
+            className="animate-rise max-w-3xl text-[2.15rem] leading-[1.06] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
             style={{ animationDelay: "0.1s" }}
           >
             Every EVC platform,{" "}
@@ -147,7 +154,7 @@ export default function Home() {
           </h1>
 
           <p
-            className="animate-fade-up mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:text-base"
+            className="animate-rise mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:text-base"
             style={{ animationDelay: "0.18s" }}
           >
             A single gateway into the systems and client portals that power EVC Nigeria. Pick where
