@@ -69,8 +69,8 @@ export const officialDomains = {
   workspace: {
     id: "workspace",
     name: "EVC Workspace",
-    domain: "workspace.evcng.com",
-    url: "https://workspace.evcng.com",
+    domain: "erp.evcng.com",
+    url: "https://erp.evcng.com",
     description: "Internal team collaboration, project management, ERP, and operational workflows.",
     audience: "Internal Staff & Operations",
   },

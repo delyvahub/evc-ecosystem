@@ -30,8 +30,8 @@ const platforms: Platform[] = [
   },
   {
     name: "EVC Workspace",
-    domain: "workspace.evcng.com",
-    href: "https://workspace.evcng.com",
+    domain: "erp.evcng.com",
+    href: "https://erp.evcng.com",
     description:
       "Internal ERP & operations — task management, workforce directory, salary sheets, and team collaboration.",
     tag: "Internal",
