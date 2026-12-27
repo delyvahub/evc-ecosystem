@@ -1,4 +1,4 @@
-export type SocialId = "linkedin" | "x" | "facebook" | "instagram" | "youtube";
+export type SocialId = "linkedin" | "x" | "facebook" | "instagram" | "youtube" | "tiktok";
 
 export interface Social {
   id: SocialId;
@@ -7,12 +7,12 @@ export interface Social {
   href: string;
 }
 
-/** Official EVC Nigeria social media accounts. Shared by navigation docks, footer links, and Organization JSON-LD. */
+/** Official EVC Nig. Ltd social media accounts. Shared by navigation docks, footer links, and Organization JSON-LD. */
 export const socials: Social[] = [
   {
     id: "linkedin",
     name: "LinkedIn",
-    handle: "EVC Nigeria",
+    handle: "EVC Nig. Ltd",
     href: "https://www.linkedin.com/company/evc-nigeria/",
   },
   {
@@ -39,6 +39,12 @@ export const socials: Social[] = [
     handle: "@evcnigeria",
     href: "https://www.youtube.com/@evcnigeria",
   },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@evcnigeria",
+    href: "https://www.tiktok.com/@evcnigeria",
+  },
 ];
 
 export interface OfficialDomain {
@@ -50,7 +56,7 @@ export interface OfficialDomain {
   audience: string;
 }
 
-/** Official EVC Nigeria domains and platforms across the ecosystem. */
+/** Official EVC Nig. Ltd domains and platforms across the ecosystem. */
 export const officialDomains = {
   corporate: {
     id: "corporate",
@@ -87,8 +93,8 @@ export const officialDomains = {
   ecosystem: {
     id: "ecosystem",
     name: "EVC Ecosystem Hub",
-    domain: "ecosystem.evcng.com",
-    url: "https://ecosystem.evcng.com",
+    domain: "evc-ecosystem-swart.vercel.app",
+    url: "https://evc-ecosystem-swart.vercel.app",
     description: "Unified entry gateway and application launcher for all EVC digital surfaces.",
     audience: "All Audiences & Stakeholders",
   },

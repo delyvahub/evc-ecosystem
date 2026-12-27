@@ -13,15 +13,15 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ecosystem.evcng.com"),
+  metadataBase: new URL("https://evc-ecosystem-swart.vercel.app"),
   title: "EVC Ecosystem — Every EVC platform, one place",
   description:
-    "The central gateway to the EVC Nigeria digital ecosystem — corporate site, workspace ERP, property client portal, and corporate webmail.",
+    "The central gateway to the EVC Nig. Ltd digital ecosystem — corporate site, workspace ERP, property client portal, and corporate webmail.",
   openGraph: {
     title: "EVC Ecosystem — Every EVC platform, one place",
     description:
-      "The central gateway to the EVC Nigeria digital ecosystem — corporate site, workspace ERP, property client portal, and corporate webmail.",
-    url: "https://ecosystem.evcng.com",
+      "The central gateway to the EVC Nig. Ltd digital ecosystem — corporate site, workspace ERP, property client portal, and corporate webmail.",
+    url: "https://evc-ecosystem-swart.vercel.app",
     siteName: "EVC Ecosystem",
     type: "website",
   },
@@ -39,9 +39,9 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "EVC Nigeria",
+  name: "EVC Nig. Ltd",
   url: "https://www.evcng.com",
-  logo: "https://ecosystem.evcng.com/images/evc-logo.png",
+  logo: "https://evc-ecosystem-swart.vercel.app/images/evc-logo.png",
   email: "contact@evcng.com",
   telephone: "+2347082938870",
   sameAs: socials.map((social) => social.href),

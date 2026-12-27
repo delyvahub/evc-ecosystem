@@ -30,12 +30,12 @@ export interface NeonMeshProps {
 }
 
 /**
- * Interactive 3D Verlet-physics cloth mesh canvas simulation for EVC Nigeria.
+ * Interactive 3D Verlet-physics cloth mesh canvas simulation for EVC Nig. Ltd.
  *
  * Renders an interactive 3D particle lattice that ripples with cursor proximity,
  * ambient sinusoidal waves, and perspective rotation.
  *
- * Palettes calibrated for EVC Nigeria:
+ * Palettes calibrated for EVC Nig. Ltd:
  * - Dark: deep navy backdrop (#080e18) with EVC brand orange mesh (242, 101, 34) and glowing hot accents
  * - Light: clean slate backdrop (#f8fafc) with burnt orange mesh (216, 80, 20) for high-contrast legibility
  *

@@ -14,7 +14,7 @@ const themes = [
 ];
 
 /**
- * Light / Dark / System picker for EVC Nigeria.
+ * Light / Dark / System picker for EVC Nig. Ltd.
  * Sun/Moon swap is driven purely by the `dark` class, rendering correctly
  * before hydration without flashing wrong icons.
  * Enhanced with EVC brand hover glow accents (EVC Orange / Navy).

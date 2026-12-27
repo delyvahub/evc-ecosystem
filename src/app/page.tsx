@@ -12,11 +12,19 @@ import { ChristmasLogoHat } from "@/components/christmas-theme";
 
 const platforms: Platform[] = [
   {
-    name: "EVC Nigeria",
+    name: "EVC Nig. Ltd",
     domain: "www.evcng.com",
     href: "https://www.evcng.com",
     description:
       "Our corporate home — verified property portfolio, land acquisition, project developments, and company insights.",
+    tag: "Public",
+    logo: { src: "/images/evc-mark.png", width: 512, height: 512 },
+  },
+  {
+    name: "Marketplace",
+    domain: "marketplace.evcng.com",
+    href: "https://marketplace.evcng.com/shop",
+    description: "Browse EVC estates and homes, and reserve a plot online.",
     tag: "Public",
     logo: { src: "/images/evc-mark.png", width: 512, height: 512 },
   },
@@ -114,7 +122,7 @@ export default function Home() {
           <span className="relative flex shrink-0">
             <Image
               src="/images/evc-logo-light.png"
-              alt="EVC Nigeria"
+              alt="EVC Nig. Ltd"
               width={568}
               height={230}
               priority
@@ -123,7 +131,7 @@ export default function Home() {
             />
             <Image
               src="/images/evc-logo-dark.png"
-              alt="EVC Nigeria"
+              alt="EVC Nig. Ltd"
               width={568}
               height={230}
               priority
@@ -157,11 +165,11 @@ export default function Home() {
             className="animate-rise mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted sm:text-base"
             style={{ animationDelay: "0.18s" }}
           >
-            A single gateway into the systems and client portals that power EVC Nigeria. Pick where
+            A single gateway into the systems and client portals that power EVC Nig. Ltd. Pick where
             you&apos;re headed.
           </p>
 
-          <div className="pointer-events-auto mt-9 grid gap-4 sm:grid-cols-2 lg:mt-11 lg:grid-cols-4">
+          <div className="pointer-events-auto mt-9 grid gap-4 sm:grid-cols-2 lg:mt-11 lg:grid-cols-5">
             {platforms.map((platform, i) => (
               <PlatformCard
                 key={platform.domain}
@@ -180,11 +188,14 @@ export default function Home() {
           className="animate-fade-up grid shrink-0 grid-cols-1 items-center gap-x-6 gap-y-3 border-t border-line pt-4 text-[11px] text-subtle sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr]"
           style={{ animationDelay: "0.75s" }}
         >
-          <p>© {new Date().getFullYear()} EVC Nigeria. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} EVC Nig. Ltd. All rights reserved.</p>
           <SocialDock className="order-first mb-1 justify-self-start sm:col-span-2 lg:order-none lg:col-span-1 lg:mb-0 lg:justify-self-center" />
           <div className="pointer-events-auto flex items-center gap-5 sm:justify-self-end">
             <a href="tel:+2347082938870" className="transition-colors hover:text-accent">
               +234 708 293 8870
+            </a>
+            <a href="https://wa.me/2348064924874" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
+              WhatsApp
             </a>
             <a href="mailto:contact@evcng.com" className="transition-colors hover:text-accent">
               contact@evcng.com
