@@ -25,7 +25,8 @@ export const metadata: Metadata = {
     siteName: "EVC Ecosystem",
     type: "website",
   },
-  robots: { index: true, follow: true },
+  // Staff hub: kept out of search results.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
