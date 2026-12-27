@@ -18,8 +18,8 @@ export const socials: Social[] = [
   {
     id: "x",
     name: "X (Twitter)",
-    handle: "@evcnigeria",
-    href: "https://x.com/evcnigeria",
+    handle: "@evc_ng",
+    href: "https://x.com/evc_ng",
   },
   {
     id: "facebook",
