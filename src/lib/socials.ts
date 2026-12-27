@@ -93,8 +93,8 @@ export const officialDomains = {
   ecosystem: {
     id: "ecosystem",
     name: "EVC Ecosystem Hub",
-    domain: "evc-ecosystem-swart.vercel.app",
-    url: "https://evc-ecosystem-swart.vercel.app",
+    domain: "ecosystem.evcng.com",
+    url: "https://ecosystem.evcng.com",
     description: "Unified entry gateway and application launcher for all EVC digital surfaces.",
     audience: "All Audiences & Stakeholders",
   },
