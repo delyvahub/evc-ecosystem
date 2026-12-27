@@ -124,21 +124,7 @@ function reveal(active: boolean) {
  */
 export function ChristmasLogoHat() {
   return (
-    <span aria-hidden className="christmas-hat">
-      <svg viewBox="0 0 64 46" fill="none" className="h-full w-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)]">
-        <path
-          d="M12 34C15 17 28 7 44 10C51 11.5 55.5 16.5 57.5 23.5C50 20 43.5 22 39 27C31 24 21 26.5 12 34Z"
-          fill="#C8161F"
-        />
-        <path
-          d="M17 31.5C21 18.5 31 11.5 43.5 13C35 15.5 27.5 21 23 29.5L17 31.5Z"
-          fill="#E53935"
-          opacity="0.55"
-        />
-        <circle cx="57" cy="24.5" r="5.5" fill="#F8FAFC" />
-        <rect x="8" y="30" width="36" height="9.5" rx="4.75" transform="rotate(-6 8 30)" fill="#F8FAFC" />
-      </svg>
-    </span>
+    <span aria-hidden className="christmas-hat" />
   );
 }
 
