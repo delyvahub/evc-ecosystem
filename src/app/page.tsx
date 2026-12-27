@@ -48,8 +48,8 @@ const platforms: Platform[] = [
   },
   {
     name: "Webmail",
-    domain: "mail.evcng.com",
-    href: "https://mail.evcng.com",
+    domain: "privateemail.com",
+    href: "https://privateemail.com",
     description: "Official corporate mail client for @evcng.com staff and administration.",
     tag: "Mail",
     icon: Mail,

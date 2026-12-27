@@ -85,9 +85,9 @@ export const officialDomains = {
   webmail: {
     id: "webmail",
     name: "Corporate Webmail",
-    domain: "mail.evcng.com",
-    url: "https://mail.evcng.com",
-    description: "Secure enterprise webmail gateway for @evcng.com corporate accounts.",
+    domain: "privateemail.com",
+    url: "https://privateemail.com",
+    description: "Namecheap Private Mail sign-in for @evcng.com accounts.",
     audience: "Corporate Staff & Leadership",
   },
   ecosystem: {
